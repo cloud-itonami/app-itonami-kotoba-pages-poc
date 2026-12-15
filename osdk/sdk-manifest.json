@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kotoba-pages-poc-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKotobaPagesPoc",
+  "ontologySha256": "607a4f178ce0b3a48a51b4142516bff1d65f55b0a98a5d7d387ce459039fc186",
+  "ontologyMetadataSha256": "b5031da7a2d76331f7686e23d055bd2bd41a3b15bd769fd0bd61d8566a2a047a",
+  "sdkTreeSha256": "221ae60799251a6f7fd03655b35ec43e305bac4a12b6b0728d87c387b4aee38a",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b1b0ce06a7a6e63ee5e8a76354cca2a7512fa2c4850e0d6a7b1067d038283a28"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ce7918ba2375231e9eef073afb47fa5b28710e5183110c2cda472f9bfd161e96"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e18bb58f09ae2db01b7bf107f5d548e64474a1e846d71b950a9c4a54b0889f4b"
+    },
+    {
+      "path": "sdk/ontology/actions/deprecateKotobaTemplate.ts",
+      "sha256": "bd90e61e4accc594970a31cf3789a4be11c7297f6b42dde38dc8a187932776a5"
+    },
+    {
+      "path": "sdk/ontology/actions/openKotobaWave.ts",
+      "sha256": "59bd9702a191fadcded652aa9d464a966b8ce9bcf98c9bbaaddd324a1c118121"
+    },
+    {
+      "path": "sdk/ontology/actions/pinIpfsArtifact.ts",
+      "sha256": "c11300ab359b94e98951574ffe5a656b03e6eb5c96188674672c0c3fce6101e9"
+    },
+    {
+      "path": "sdk/ontology/actions/publishKotobaPage.ts",
+      "sha256": "14f99bae14139f569c35e191fdc1ee0171586edb067f0eb7646ee39f4315d7ad"
+    },
+    {
+      "path": "sdk/ontology/actions/retryKotobaPublication.ts",
+      "sha256": "2a287a1f921553cadb244245de5d3db5b35aa8ae57e81d18329f88c274afd0e1"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "253ef015b7d13c59d52200467e5bea1411adb663665c5e57712a65787d45ebb5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "beb91832fe76aa680ec956275f8ed145aa4104d35523b02fb0d397217bb247d8"
+    },
+    {
+      "path": "sdk/ontology/objects/IpfsArtifact.ts",
+      "sha256": "d88ae8d16969f535dc6f57da22524b0d68619354f8b0573e5a0c8dc214b0b520"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaPage.ts",
+      "sha256": "d5ccad01cabbc04329ca31d015fac4eb1b3532c9fef417b0bcb8022dda26c358"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaPublication.ts",
+      "sha256": "a2ba1767343668c92dc40a15967ff9245819d6b9b9978822ea8df2c877b0936e"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaRepository.ts",
+      "sha256": "8782881f0c7cf63cd8702f03949c9a116db06f41f16ba67c7a5b3cc947e75928"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaTemplate.ts",
+      "sha256": "d8d43244b482dcbb136c2e97727cd860e4ed5abcaa63dcdd499723c09f513379"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaWave.ts",
+      "sha256": "e857e2ff79341fe91aea846e718cbc0d2d6d2f537c472fdf0e96c85d525c3c24"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
