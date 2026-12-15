@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kotoba-pages-poc
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kotobapagespoc.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kotoba-pages-poc")
+  (:iri-base "https://itonami.cloud/ns/kotoba-pages-poc#")
+
+  (class :kotoba-pages-poc/KotobaPage
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-pages-poc/DomainGovernedArtifact])
+    (:primary-key :kotoba-pages-poc/entityId)
+    (:required [:kotoba-pages-poc/entityId :kotoba-pages-poc/pageSlug :kotoba-pages-poc/title :kotoba-pages-poc/contentHash :kotoba-pages-poc/isPublished :kotoba-pages-poc/lastModifiedAt])
+    (:invariant "A Kotoba page must have at least one associated IpfsArtifact before transitioning to published state.")
+    (:meaning "Governs the state transitions of a Kotoba page from draft to published."))
+
+  (class :kotoba-pages-poc/IpfsArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-pages-poc/DomainGovernedArtifact])
+    (:primary-key :kotoba-pages-poc/entityId)
+    (:required [:kotoba-pages-poc/entityId :kotoba-pages-poc/cid :kotoba-pages-poc/sizeBytes :kotoba-pages-poc/mimeType :kotoba-pages-poc/pinnedAt])
+    (:invariant "Every IpfsArtifact CID must be unique and correspond to a valid SHA-256 hash.")
+    (:meaning "Ensures that all Kotoba page content is stored as immutable, content-addressed artifacts."))
+
+  (class :kotoba-pages-poc/KotobaWave
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-pages-poc/DomainGovernedArtifact])
+    (:primary-key :kotoba-pages-poc/entityId)
+    (:required [:kotoba-pages-poc/entityId :kotoba-pages-poc/waveNumber :kotoba-pages-poc/category :kotoba-pages-poc/isActive :kotoba-pages-poc/openedAt])
+    (:invariant "A KotobaWave must contain at least one KotobaPage before it can be marked active.")
+    (:meaning "Coordinates the release of Kotoba pages within a wave to ensure atomic deployment."))
+
+  (class :kotoba-pages-poc/KotobaTemplate
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-pages-poc/DomainGovernedArtifact])
+    (:primary-key :kotoba-pages-poc/entityId)
+    (:required [:kotoba-pages-poc/entityId :kotoba-pages-poc/templateName :kotoba-pages-poc/language :kotoba-pages-poc/version :kotoba-pages-poc/isDeprecated])
+    (:invariant "A deprecated KotobaTemplate must not be used to generate new KotobaPages.")
+    (:meaning "Manages versioning of Kotoba HTML templates to prevent breaking changes."))
+
+  (class :kotoba-pages-poc/KotobaPublication
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-pages-poc/DomainGovernedArtifact])
+    (:primary-key :kotoba-pages-poc/entityId)
+    (:required [:kotoba-pages-poc/entityId :kotoba-pages-poc/publicationId :kotoba-pages-poc/status :kotoba-pages-poc/startedAt :kotoba-pages-poc/completedAt :kotoba-pages-poc/retryCount])
+    (:invariant "A KotobaPublication with status completed must not be retried.")
+    (:meaning "Ensures that Kotoba publication events are idempotent and safe to retry."))
+
+  (class :kotoba-pages-poc/KotobaRepository
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-pages-poc/DomainGovernedArtifact])
+    (:primary-key :kotoba-pages-poc/entityId)
+    (:required [:kotoba-pages-poc/entityId :kotoba-pages-poc/repoSlug :kotoba-pages-poc/defaultBranch :kotoba-pages-poc/fileCount :kotoba-pages-poc/lastSyncedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A Git repository hosting Kotoba page source files and IPFS artifacts."))
+
+  (relation :kotoba-pages-poc/pageContainsArtifact
+    (:from :kotoba-pages-poc/KotobaPage)
+    (:to :kotoba-pages-poc/IpfsArtifact)
+    (:foreign-key :kotoba-pages-poc/entityId))
+
+  (relation :kotoba-pages-poc/waveIncludesPage
+    (:from :kotoba-pages-poc/KotobaWave)
+    (:to :kotoba-pages-poc/KotobaPage)
+    (:foreign-key :kotoba-pages-poc/entityId))
+
+  (relation :kotoba-pages-poc/templateGeneratesPage
+    (:from :kotoba-pages-poc/KotobaTemplate)
+    (:to :kotoba-pages-poc/KotobaPage)
+    (:foreign-key :kotoba-pages-poc/entityId))
+
+  (relation :kotoba-pages-poc/publicationTargetsPage
+    (:from :kotoba-pages-poc/KotobaPublication)
+    (:to :kotoba-pages-poc/KotobaPage)
+    (:foreign-key :kotoba-pages-poc/entityId))
+
+  (relation :kotoba-pages-poc/repositoryHostsWave
+    (:from :kotoba-pages-poc/KotobaRepository)
+    (:to :kotoba-pages-poc/KotobaWave)
+    (:foreign-key :kotoba-pages-poc/entityId))
+
+  (action :kotoba-pages-poc/publish-kotoba-page
+    (:target :kotoba-pages-poc/KotobaPage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a Kotoba page as published and triggers IPFS artifact pinning."))
+
+  (action :kotoba-pages-poc/pin-ipfs-artifact
+    (:target :kotoba-pages-poc/IpfsArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Pins an IPFS artifact to ensure persistent storage on the network."))
+
+  (action :kotoba-pages-poc/open-kotoba-wave
+    (:target :kotoba-pages-poc/KotobaWave)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Opens a new wave for accepting Kotoba page contributions."))
+
+  (action :kotoba-pages-poc/deprecate-kotoba-template
+    (:target :kotoba-pages-poc/KotobaTemplate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a Kotoba template as deprecated and prevents new page generation."))
+
+  (action :kotoba-pages-poc/retry-kotoba-publication
+    (:target :kotoba-pages-poc/KotobaPublication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Retries a failed Kotoba publication event."))
+
+)
