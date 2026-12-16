@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { IpfsArtifact } from './IpfsArtifact.js';
 import type { KotobaPage } from './KotobaPage.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,24 +18,39 @@ import type {
 
 export namespace KotobaPublication {
   export type PropertyKeys =
+    | 'attemptNumber'
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'publicationId'
-    | 'retryCount'
+    | 'ontologyVerificationState'
+    | 'publicationStatus'
+    | 'repositoryAnchorId'
     | 'startedAt'
-    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly targetPages: KotobaPage.ObjectSet;
+    readonly artifacts: IpfsArtifact.ObjectSet;
+    readonly page: $SingleLinkAccessor<KotobaPage>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AttemptNumber'
+     */
+    readonly attemptNumber: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +90,27 @@ export namespace KotobaPublication {
     /**
      *   property status: active
      *
-     *   display name: 'PublicationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publicationId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetryCount'
+     *   display name: 'PublicationStatus'
      */
-    readonly retryCount: $PropType['integer'] | undefined;
+    readonly publicationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StartedAt'
      */
     readonly startedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +153,7 @@ export interface KotobaPublication extends $ObjectTypeDefinition {
     strictProps: KotobaPublication.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaPublication';
-    description: 'A publication event record tracking the deployment of Kotoba pages to IPFS and production.';
+    description: 'A record of a single publication attempt linking a Kotoba page to an IPFS artifact.';
     displayName: 'Kotoba Publication';
     icon: {
       type: 'blueprint';
@@ -146,18 +162,31 @@ export interface KotobaPublication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      targetPages: $ObjectMetadata.Link<KotobaPage, true>;
+      artifacts: $ObjectMetadata.Link<IpfsArtifact, true>;
+      page: $ObjectMetadata.Link<KotobaPage, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AttemptNumber'
+       */
+      attemptNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +226,27 @@ export interface KotobaPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublicationId'
+       *   display name: 'OntologyVerificationState'
        */
-      publicationId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetryCount'
+       *   display name: 'PublicationStatus'
        */
-      retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      publicationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StartedAt'
        */
       startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KotobaWave } from './KotobaWave.js';
+import type { KotobaPage } from './KotobaPage.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +17,45 @@ import type {
 
 export namespace KotobaRepository {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'category'
     | 'createdAt'
-    | 'defaultBranch'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fileCount'
     | 'governanceStatus'
     | 'lastSyncedAt'
+    | 'ontologyVerificationState'
+    | 'primaryLanguage'
+    | 'repositoryAnchorId'
     | 'repoSlug'
+    | 'totalPages'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostedWaves: KotobaWave.ObjectSet;
+    readonly pages: KotobaPage.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DefaultBranch'
+     *   display name: 'Category'
      */
-    readonly defaultBranch: $PropType['string'] | undefined;
+    readonly category: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -67,12 +77,6 @@ export namespace KotobaRepository {
     /**
      *   property status: active
      *
-     *   display name: 'FileCount'
-     */
-    readonly fileCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -85,9 +89,33 @@ export namespace KotobaRepository {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PrimaryLanguage'
+     */
+    readonly primaryLanguage: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RepoSlug'
      */
     readonly repoSlug: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalPages'
+     */
+    readonly totalPages: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface KotobaRepository extends $ObjectTypeDefinition {
     strictProps: KotobaRepository.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaRepository';
-    description: 'A Git repository hosting Kotoba page source files and IPFS artifacts.';
+    description: 'The top-level repository entity governing all Kotoba pages, templates, and waves.';
     displayName: 'Kotoba Repository';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface KotobaRepository extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostedWaves: $ObjectMetadata.Link<KotobaWave, true>;
+      pages: $ObjectMetadata.Link<KotobaPage, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +182,21 @@ export interface KotobaRepository extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DefaultBranch'
+       *   display name: 'Category'
        */
-      defaultBranch: $PropertyDef<'string', 'nullable', 'single'>;
+      category: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,12 +218,6 @@ export interface KotobaRepository extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FileCount'
-       */
-      fileCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -202,9 +230,33 @@ export interface KotobaRepository extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PrimaryLanguage'
+       */
+      primaryLanguage: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RepoSlug'
        */
       repoSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalPages'
+       */
+      totalPages: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

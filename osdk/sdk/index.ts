@@ -11,12 +11,14 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
+  RepositoryAnchor,
   IpfsArtifact,
   KotobaPage,
   KotobaPublication,
   KotobaRepository,
   KotobaTemplate,
   KotobaWave,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

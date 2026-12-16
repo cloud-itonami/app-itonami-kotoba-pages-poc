@@ -2,7 +2,7 @@
   "actionTypes": {
     "deprecate-kotoba-template": {
       "apiName": "deprecate-kotoba-template",
-      "description": "Marks a Kotoba template as deprecated and prevents new page generation.",
+      "description": "Marks a Kotoba template as deprecated, preventing further page generation from it.",
       "displayName": "Deprecate Kotoba Template",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -18,6 +27,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "deprecatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeprecatedAt",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -64,6 +82,15 @@
               }
             }
           }
+        },
+        "formSchemaVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FormSchemaVersion",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -106,16 +133,25 @@
           },
           "description": "",
           "displayName": "IsDeprecated",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "language": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Language",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "templateName": {
@@ -144,15 +180,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "version": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Version",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.deprecate-kotoba-template",
@@ -160,7 +187,7 @@
     },
     "open-kotoba-wave": {
       "apiName": "open-kotoba-wave",
-      "description": "Opens a new wave for accepting Kotoba page contributions.",
+      "description": "Opens a new Kotoba wave for publication, setting status to OPEN and recording the openedAt timestamp.",
       "displayName": "Open Kotoba Wave",
       "operations": [
         {
@@ -169,13 +196,22 @@
         }
       ],
       "parameters": {
-        "category": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Category",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "closedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ClosedAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -267,13 +303,13 @@
             }
           }
         },
-        "isActive": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "openedAt": {
@@ -282,6 +318,15 @@
           },
           "description": "",
           "displayName": "OpenedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -311,6 +356,15 @@
           "displayName": "WaveNumber",
           "required": true,
           "typeClasses": []
+        },
+        "waveStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WaveStatus",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.open-kotoba-wave",
@@ -318,7 +372,7 @@
     },
     "pin-ipfs-artifact": {
       "apiName": "pin-ipfs-artifact",
-      "description": "Pins an IPFS artifact to ensure persistent storage on the network.",
+      "description": "Pins an IPFS artifact to the configured pinning service and records the pin timestamp.",
       "displayName": "Pin IPFS Artifact",
       "operations": [
         {
@@ -327,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "cid": {
           "dataType": {
             "type": "string"
@@ -425,13 +488,31 @@
             }
           }
         },
-        "mimeType": {
+        "isPinned": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPinned",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MimeType",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pinServiceUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PinServiceUrl",
+          "required": false,
           "typeClasses": []
         },
         "pinnedAt": {
@@ -440,6 +521,15 @@
           },
           "description": "",
           "displayName": "PinnedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -476,7 +566,7 @@
     },
     "publish-kotoba-page": {
       "apiName": "publish-kotoba-page",
-      "description": "Marks a Kotoba page as published and triggers IPFS artifact pinning.",
+      "description": "Initiates publication of a Kotoba page to IPFS, creating a KotobaPublication record and pinning the resulting artifact.",
       "displayName": "Publish Kotoba Page",
       "operations": [
         {
@@ -485,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "contentHash": {
           "dataType": {
             "type": "string"
@@ -592,12 +691,21 @@
           "required": false,
           "typeClasses": []
         },
-        "lastModifiedAt": {
+        "lastPublishedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastModifiedAt",
+          "displayName": "LastPublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -608,6 +716,24 @@
           "description": "",
           "displayName": "PageSlug",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "retryCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RetryCount",
+          "required": false,
           "typeClasses": []
         },
         "title": {
@@ -643,7 +769,7 @@
     },
     "retry-kotoba-publication": {
       "apiName": "retry-kotoba-publication",
-      "description": "Retries a failed Kotoba publication event.",
+      "description": "Retries a failed Kotoba publication attempt, incrementing the attempt number and resetting status to RETRYING.",
       "displayName": "Retry Kotoba Publication",
       "operations": [
         {
@@ -652,6 +778,24 @@
         }
       ],
       "parameters": {
+        "attemptNumber": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AttemptNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -750,21 +894,30 @@
             }
           }
         },
-        "publicationId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicationId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationStatus",
           "required": true,
           "typeClasses": []
         },
-        "retryCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RetryCount",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -774,15 +927,6 @@
           },
           "description": "",
           "displayName": "StartedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
           "required": true,
           "typeClasses": []
         },
@@ -811,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kotoba-pages-poc under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "IpfsArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -930,12 +1066,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "referencedArtifacts",
+          "apiName": "publications",
           "cardinality": "ONE",
-          "displayName": "referencedArtifacts",
+          "displayName": "publications",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaPage.page-contains-artifact.IpfsArtifact",
-          "objectTypeApiName": "KotobaPage",
+          "linkTypeRid": "ri.KotobaPublication.produces-ipfs-artifact.IpfsArtifact",
+          "objectTypeApiName": "KotobaPublication",
           "status": "ACTIVE"
         }
       ],
@@ -943,7 +1079,7 @@
         "aliases": [],
         "apiName": "IpfsArtifact",
         "datasources": [],
-        "description": "An immutable content-addressed artifact stored on IPFS, referenced by Kotoba pages.",
+        "description": "An immutable content-addressed artifact pinned to the IPFS network.",
         "displayName": "IPFS Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -953,6 +1089,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IpfsArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "cid": {
             "dataType": {
               "type": "string"
@@ -1025,12 +1173,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mimeType": {
+          "isPinned": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPinned",
+            "rid": "ri.IpfsArtifact.isPinned",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MimeType",
-            "rid": "ri.IpfsArtifact.mimeType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IpfsArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pinServiceUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PinServiceUrl",
+            "rid": "ri.IpfsArtifact.pinServiceUrl",
             "status": {
               "type": "active"
             },
@@ -1043,6 +1215,18 @@
             },
             "displayName": "PinnedAt",
             "rid": "ri.IpfsArtifact.pinnedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IpfsArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1095,7 +1279,7 @@
     "KotobaPage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1104,38 +1288,54 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourcePages",
-          "cardinality": "MANY",
-          "displayName": "sourcePages",
-          "linkTypeRid": "ri.KotobaPage.page-contains-artifact.IpfsArtifact",
-          "objectTypeApiName": "IpfsArtifact",
+          "apiName": "repository",
+          "cardinality": "ONE",
+          "displayName": "repository",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KotobaRepository.contains-kotoba-page.KotobaPage",
+          "objectTypeApiName": "KotobaRepository",
           "status": "ACTIVE"
         },
         {
-          "apiName": "parentWave",
-          "cardinality": "ONE",
-          "displayName": "parentWave",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaWave.wave-includes-page.KotobaPage",
+          "apiName": "waves",
+          "cardinality": "MANY",
+          "displayName": "waves",
+          "linkTypeRid": "ri.KotobaPage.belongs-to-wave.KotobaWave",
           "objectTypeApiName": "KotobaWave",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceTemplate",
-          "cardinality": "ONE",
-          "displayName": "sourceTemplate",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaTemplate.template-generates-page.KotobaPage",
+          "apiName": "templates",
+          "cardinality": "MANY",
+          "displayName": "templates",
+          "linkTypeRid": "ri.KotobaPage.generated-from-template.KotobaTemplate",
           "objectTypeApiName": "KotobaTemplate",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourcePublication",
-          "cardinality": "ONE",
-          "displayName": "sourcePublication",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaPublication.publication-targets-page.KotobaPage",
+          "apiName": "publications",
+          "cardinality": "MANY",
+          "displayName": "publications",
+          "linkTypeRid": "ri.KotobaPage.records-publication.KotobaPublication",
           "objectTypeApiName": "KotobaPublication",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kotoba-pages-poc-to-repository-anchor.KotobaPage",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kotoba-pages-poc-to-canonical-parent.KotobaPage",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1143,7 +1343,7 @@
         "aliases": [],
         "apiName": "KotobaPage",
         "datasources": [],
-        "description": "A Kotoba S-form page artifact within the Itonami product ecosystem, representing a published or draft HTML page.",
+        "description": "A published Kotoba S-form HTML page artifact tracked through the publication lifecycle.",
         "displayName": "Kotoba Page",
         "icon": {
           "color": "#2D72D2",
@@ -1153,6 +1353,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaPage.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "contentHash": {
             "dataType": {
               "type": "string"
@@ -1237,12 +1449,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedAt": {
+          "lastPublishedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.KotobaPage.lastModifiedAt",
+            "displayName": "LastPublishedAt",
+            "rid": "ri.KotobaPage.lastPublishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaPage.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1255,6 +1479,30 @@
             },
             "displayName": "PageSlug",
             "rid": "ri.KotobaPage.pageSlug",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaPage.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "retryCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RetryCount",
+            "rid": "ri.KotobaPage.retryCount",
             "status": {
               "type": "active"
             },
@@ -1307,7 +1555,7 @@
     "KotobaPublication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1316,10 +1564,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "targetPages",
+          "apiName": "artifacts",
           "cardinality": "MANY",
-          "displayName": "targetPages",
-          "linkTypeRid": "ri.KotobaPublication.publication-targets-page.KotobaPage",
+          "displayName": "artifacts",
+          "linkTypeRid": "ri.KotobaPublication.produces-ipfs-artifact.IpfsArtifact",
+          "objectTypeApiName": "IpfsArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "page",
+          "cardinality": "ONE",
+          "displayName": "page",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KotobaPage.records-publication.KotobaPublication",
           "objectTypeApiName": "KotobaPage",
           "status": "ACTIVE"
         }
@@ -1328,7 +1585,7 @@
         "aliases": [],
         "apiName": "KotobaPublication",
         "datasources": [],
-        "description": "A publication event record tracking the deployment of Kotoba pages to IPFS and production.",
+        "description": "A record of a single publication attempt linking a Kotoba page to an IPFS artifact.",
         "displayName": "Kotoba Publication",
         "icon": {
           "color": "#2D72D2",
@@ -1338,6 +1595,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "attemptNumber": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AttemptNumber",
+            "rid": "ri.KotobaPublication.attemptNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaPublication.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1410,24 +1691,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationId",
-            "rid": "ri.KotobaPublication.publicationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaPublication.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retryCount": {
+          "publicationStatus": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RetryCount",
-            "rid": "ri.KotobaPublication.retryCount",
+            "displayName": "PublicationStatus",
+            "rid": "ri.KotobaPublication.publicationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaPublication.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1440,18 +1733,6 @@
             },
             "displayName": "StartedAt",
             "rid": "ri.KotobaPublication.startedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.KotobaPublication.status",
             "status": {
               "type": "active"
             },
@@ -1492,7 +1773,7 @@
     "KotobaRepository": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1501,11 +1782,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "hostedWaves",
+          "apiName": "pages",
           "cardinality": "MANY",
-          "displayName": "hostedWaves",
-          "linkTypeRid": "ri.KotobaRepository.repository-hosts-wave.KotobaWave",
-          "objectTypeApiName": "KotobaWave",
+          "displayName": "pages",
+          "linkTypeRid": "ri.KotobaRepository.contains-kotoba-page.KotobaPage",
+          "objectTypeApiName": "KotobaPage",
           "status": "ACTIVE"
         }
       ],
@@ -1513,7 +1794,7 @@
         "aliases": [],
         "apiName": "KotobaRepository",
         "datasources": [],
-        "description": "A Git repository hosting Kotoba page source files and IPFS artifacts.",
+        "description": "The top-level repository entity governing all Kotoba pages, templates, and waves.",
         "displayName": "Kotoba Repository",
         "icon": {
           "color": "#2D72D2",
@@ -1523,24 +1804,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.KotobaRepository.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaRepository.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "defaultBranch": {
+          "category": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DefaultBranch",
-            "rid": "ri.KotobaRepository.defaultBranch",
+            "displayName": "Category",
+            "rid": "ri.KotobaRepository.category",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.KotobaRepository.createdAt",
             "status": {
               "type": "active"
             },
@@ -1583,18 +1876,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fileCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FileCount",
-            "rid": "ri.KotobaRepository.fileCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1619,12 +1900,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaRepository.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "primaryLanguage": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PrimaryLanguage",
+            "rid": "ri.KotobaRepository.primaryLanguage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "repoSlug": {
             "dataType": {
               "type": "string"
             },
             "displayName": "RepoSlug",
             "rid": "ri.KotobaRepository.repoSlug",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaRepository.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalPages": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalPages",
+            "rid": "ri.KotobaRepository.totalPages",
             "status": {
               "type": "active"
             },
@@ -1665,7 +1994,7 @@
     "KotobaTemplate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1674,10 +2003,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "generatedPages",
-          "cardinality": "MANY",
-          "displayName": "generatedPages",
-          "linkTypeRid": "ri.KotobaTemplate.template-generates-page.KotobaPage",
+          "apiName": "pages",
+          "cardinality": "ONE",
+          "displayName": "pages",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KotobaPage.generated-from-template.KotobaTemplate",
           "objectTypeApiName": "KotobaPage",
           "status": "ACTIVE"
         }
@@ -1686,7 +2016,7 @@
         "aliases": [],
         "apiName": "KotobaTemplate",
         "datasources": [],
-        "description": "An HTML template definition used to scaffold Kotoba pages within the Itonami product.",
+        "description": "An S-form template definition used to generate Kotoba pages within a wave.",
         "displayName": "Kotoba Template",
         "icon": {
           "color": "#2D72D2",
@@ -1696,12 +2026,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaTemplate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.KotobaTemplate.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deprecatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeprecatedAt",
+            "rid": "ri.KotobaTemplate.deprecatedAt",
             "status": {
               "type": "active"
             },
@@ -1744,6 +2098,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "formSchemaVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FormSchemaVersion",
+            "rid": "ri.KotobaTemplate.formSchemaVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1768,12 +2134,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "language": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Language",
-            "rid": "ri.KotobaTemplate.language",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaTemplate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaTemplate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1815,18 +2193,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "version": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Version",
-            "rid": "ri.KotobaTemplate.version",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KotobaTemplate",
@@ -1838,7 +2204,7 @@
     "KotobaWave": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1847,20 +2213,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "includedPages",
-          "cardinality": "MANY",
-          "displayName": "includedPages",
-          "linkTypeRid": "ri.KotobaWave.wave-includes-page.KotobaPage",
-          "objectTypeApiName": "KotobaPage",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parentRepository",
+          "apiName": "pages",
           "cardinality": "ONE",
-          "displayName": "parentRepository",
+          "displayName": "pages",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaRepository.repository-hosts-wave.KotobaWave",
-          "objectTypeApiName": "KotobaRepository",
+          "linkTypeRid": "ri.KotobaPage.belongs-to-wave.KotobaWave",
+          "objectTypeApiName": "KotobaPage",
           "status": "ACTIVE"
         }
       ],
@@ -1868,7 +2226,7 @@
         "aliases": [],
         "apiName": "KotobaWave",
         "datasources": [],
-        "description": "A release wave grouping multiple Kotoba pages and artifacts for coordinated deployment.",
+        "description": "A release wave grouping Kotoba templates and pages for coordinated publication.",
         "displayName": "Kotoba Wave",
         "icon": {
           "color": "#2D72D2",
@@ -1878,12 +2236,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "category": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Category",
-            "rid": "ri.KotobaWave.category",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaWave.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "closedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ClosedAt",
+            "rid": "ri.KotobaWave.closedAt",
             "status": {
               "type": "active"
             },
@@ -1950,12 +2320,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.KotobaWave.isActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaWave.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1968,6 +2338,18 @@
             },
             "displayName": "OpenedAt",
             "rid": "ri.KotobaWave.openedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaWave.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2009,6 +2391,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "waveStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WaveStatus",
+            "rid": "ri.KotobaWave.waveStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KotobaWave",
@@ -2016,54 +2410,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kotobaPagesPocGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kotobaPagesPocGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kotoba-pages-poc-to-repository-anchor.KotobaPage",
+          "objectTypeApiName": "KotobaPage",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kotobaPagesPocDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kotobaPagesPocDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kotoba-pages-poc-to-canonical-parent.KotobaPage",
+          "objectTypeApiName": "KotobaPage",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKotobaPagesPoc",
-    "description": "Ontology for managing Kotoba S-form pages, their IPFS content artifacts, and publication workflows within the Itonami product ecosystem.",
-    "displayName": "Kotoba Pages PoC Ontology",
+    "description": "Governed ontology for Kotoba S-form page publication pipelines, IPFS artifact pinning, and wave-based template lifecycle management.",
+    "displayName": "Kotoba Pages Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kotoba-pages-poc-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

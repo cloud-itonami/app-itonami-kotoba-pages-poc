@@ -17,29 +17,44 @@ import type {
 
 export namespace KotobaTemplate {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deprecatedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'formSchemaVersion'
     | 'governanceStatus'
     | 'isDeprecated'
-    | 'language'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'templateName'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'version';
+    | 'validationDigest';
 
   export interface Links {
-    readonly generatedPages: KotobaPage.ObjectSet;
+    readonly pages: $SingleLinkAccessor<KotobaPage>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeprecatedAt'
+     */
+    readonly deprecatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +76,12 @@ export namespace KotobaTemplate {
     /**
      *   property status: active
      *
+     *   display name: 'FormSchemaVersion'
+     */
+    readonly formSchemaVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -73,9 +94,15 @@ export namespace KotobaTemplate {
     /**
      *   property status: active
      *
-     *   display name: 'Language'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly language: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,12 +121,6 @@ export namespace KotobaTemplate {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +151,7 @@ export interface KotobaTemplate extends $ObjectTypeDefinition {
     strictProps: KotobaTemplate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaTemplate';
-    description: 'An HTML template definition used to scaffold Kotoba pages within the Itonami product.';
+    description: 'An S-form template definition used to generate Kotoba pages within a wave.';
     displayName: 'Kotoba Template';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface KotobaTemplate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      generatedPages: $ObjectMetadata.Link<KotobaPage, true>;
+      pages: $ObjectMetadata.Link<KotobaPage, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,21 @@ export interface KotobaTemplate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeprecatedAt'
+       */
+      deprecatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,6 +211,12 @@ export interface KotobaTemplate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FormSchemaVersion'
+       */
+      formSchemaVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,9 +229,15 @@ export interface KotobaTemplate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Language'
+       *   display name: 'OntologyVerificationState'
        */
-      language: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,12 +256,6 @@ export interface KotobaTemplate extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KotobaTemplate';
     status: 'ACTIVE';

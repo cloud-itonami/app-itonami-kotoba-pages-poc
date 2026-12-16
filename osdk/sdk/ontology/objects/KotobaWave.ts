@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KotobaPage } from './KotobaPage.js';
-import type { KotobaRepository } from './KotobaRepository.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +17,38 @@ import type {
 
 export namespace KotobaWave {
   export type PropertyKeys =
-    | 'category'
+    | 'canonicalTargetId'
+    | 'closedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'ontologyVerificationState'
     | 'openedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'waveNumber';
+    | 'waveNumber'
+    | 'waveStatus';
 
   export interface Links {
-    readonly includedPages: KotobaPage.ObjectSet;
-    readonly parentRepository: $SingleLinkAccessor<KotobaRepository>;
+    readonly pages: $SingleLinkAccessor<KotobaPage>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClosedAt'
+     */
+    readonly closedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +82,21 @@ export namespace KotobaWave {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OpenedAt'
      */
     readonly openedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,6 +115,12 @@ export namespace KotobaWave {
      *   display name: 'WaveNumber'
      */
     readonly waveNumber: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WaveStatus'
+     */
+    readonly waveStatus: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +151,7 @@ export interface KotobaWave extends $ObjectTypeDefinition {
     strictProps: KotobaWave.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaWave';
-    description: 'A release wave grouping multiple Kotoba pages and artifacts for coordinated deployment.';
+    description: 'A release wave grouping Kotoba templates and pages for coordinated publication.';
     displayName: 'Kotoba Wave';
     icon: {
       type: 'blueprint';
@@ -141,14 +160,13 @@ export interface KotobaWave extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      includedPages: $ObjectMetadata.Link<KotobaPage, true>;
-      parentRepository: $ObjectMetadata.Link<KotobaRepository, false>;
+      pages: $ObjectMetadata.Link<KotobaPage, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +175,15 @@ export interface KotobaWave extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClosedAt'
+       */
+      closedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +217,21 @@ export interface KotobaWave extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OpenedAt'
        */
       openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,6 +250,12 @@ export interface KotobaWave extends $ObjectTypeDefinition {
        *   display name: 'WaveNumber'
        */
       waveNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WaveStatus'
+       */
+      waveStatus: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KotobaWave';
     status: 'ACTIVE';

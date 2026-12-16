@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace pinIpfsArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     cid: {
       displayName: 'Cid';
       multiplicity: false;
@@ -47,17 +53,35 @@ export namespace pinIpfsArtifact {
       nullable: false;
       type: 'string';
     };
-    mimeType: {
-      displayName: 'MimeType';
+    isPinned: {
+      displayName: 'IsPinned';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     pinnedAt: {
       displayName: 'PinnedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    pinServiceUrl: {
+      displayName: 'PinServiceUrl';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sizeBytes: {
       displayName: 'SizeBytes';
@@ -80,9 +104,11 @@ export namespace pinIpfsArtifact {
   };
 
   /**
-   * Pins an IPFS artifact to ensure persistent storage on the network.
+   * Pins an IPFS artifact to the configured pinning service and records the pin timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly cid: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -95,9 +121,15 @@ export namespace pinIpfsArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly mimeType: ActionParam.PrimitiveType<'string'>;
+    readonly isPinned?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly pinnedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pinnedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly pinServiceUrl?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sizeBytes: ActionParam.PrimitiveType<'integer'>;
 
@@ -109,7 +141,7 @@ export namespace pinIpfsArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Pins an IPFS artifact to ensure persistent storage on the network.
+     * Pins an IPFS artifact to the configured pinning service and records the pin timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: pinIpfsArtifact.Params,
@@ -124,20 +156,24 @@ export namespace pinIpfsArtifact {
 }
 
 /**
- * Pins an IPFS artifact to ensure persistent storage on the network.
+ * Pins an IPFS artifact to the configured pinning service and records the pin timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} cid
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} mimeType
- * @param {ActionParam.PrimitiveType<"timestamp">} [pinnedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPinned]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} pinnedAt
+ * @param {ActionParam.PrimitiveType<"string">} [pinServiceUrl]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} sizeBytes
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace pinIpfsArtifact {
 export interface pinIpfsArtifact extends ActionDefinition<pinIpfsArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'pinIpfsArtifact';
-    description: 'Pins an IPFS artifact to ensure persistent storage on the network.';
+    description: 'Pins an IPFS artifact to the configured pinning service and records the pin timestamp.';
     displayName: 'Pin IPFS Artifact';
     modifiedEntities: {
       IpfsArtifact: {

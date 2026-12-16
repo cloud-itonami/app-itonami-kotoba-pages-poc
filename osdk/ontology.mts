@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kotoba-pages-poc under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objKotobaPage = defineObject({
   apiName: "KotobaPage",
   displayName: "Kotoba Page",
   pluralDisplayName: "Kotoba Pages",
-  description: "A Kotoba S-form page artifact within the Itonami product ecosystem, representing a published or draft HTML page.",
+  description: "A published Kotoba S-form HTML page artifact tracked through the publication lifecycle.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -94,57 +138,15 @@ export const objKotobaPage = defineObject({
     title: str(),
     contentHash: str(),
     isPublished: bool(),
-    lastModifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objIpfsArtifact = defineObject({
-  apiName: "IpfsArtifact",
-  displayName: "IPFS Artifact",
-  pluralDisplayName: "IPFS Artifacts",
-  description: "An immutable content-addressed artifact stored on IPFS, referenced by Kotoba pages.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    cid: str(),
-    sizeBytes: int(),
-    mimeType: str(),
-    pinnedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objKotobaWave = defineObject({
-  apiName: "KotobaWave",
-  displayName: "Kotoba Wave",
-  pluralDisplayName: "Kotoba Waves",
-  description: "A release wave grouping multiple Kotoba pages and artifacts for coordinated deployment.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    waveNumber: int(),
-    category: str(),
-    isActive: bool(),
-    openedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastPublishedAt: ts(),
+    retryCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -154,20 +156,76 @@ export const objKotobaTemplate = defineObject({
   apiName: "KotobaTemplate",
   displayName: "Kotoba Template",
   pluralDisplayName: "Kotoba Templates",
-  description: "An HTML template definition used to scaffold Kotoba pages within the Itonami product.",
+  description: "An S-form template definition used to generate Kotoba pages within a wave.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     templateName: str(),
-    language: str(),
-    version: str(),
+    formSchemaVersion: str(),
     isDeprecated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    deprecatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKotobaWave = defineObject({
+  apiName: "KotobaWave",
+  displayName: "Kotoba Wave",
+  pluralDisplayName: "Kotoba Waves",
+  description: "A release wave grouping Kotoba templates and pages for coordinated publication.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    waveNumber: int(),
+    waveStatus: str(),
+    openedAt: ts(),
+    closedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objIpfsArtifact = defineObject({
+  apiName: "IpfsArtifact",
+  displayName: "IPFS Artifact",
+  pluralDisplayName: "IPFS Artifacts",
+  description: "An immutable content-addressed artifact pinned to the IPFS network.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    cid: str(),
+    sizeBytes: int(),
+    pinnedAt: ts(),
+    isPinned: bool(),
+    pinServiceUrl: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,21 +235,23 @@ export const objKotobaPublication = defineObject({
   apiName: "KotobaPublication",
   displayName: "Kotoba Publication",
   pluralDisplayName: "Kotoba Publications",
-  description: "A publication event record tracking the deployment of Kotoba pages to IPFS and production.",
+  description: "A record of a single publication attempt linking a Kotoba page to an IPFS artifact.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    publicationId: str(),
-    status: str(),
+    publicationStatus: str(),
+    attemptNumber: int(),
     startedAt: ts(),
     completedAt: ts(),
-    retryCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -201,145 +261,195 @@ export const objKotobaRepository = defineObject({
   apiName: "KotobaRepository",
   displayName: "Kotoba Repository",
   pluralDisplayName: "Kotoba Repositorys",
-  description: "A Git repository hosting Kotoba page source files and IPFS artifacts.",
+  description: "The top-level repository entity governing all Kotoba pages, templates, and waves.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     repoSlug: str(),
-    defaultBranch: str(),
-    fileCount: int(),
+    category: str(),
+    primaryLanguage: str(),
+    totalPages: int(),
     lastSyncedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkPageContainsArtifact = defineLink({
-  apiName: "pageContainsArtifact",
+export const linkContainsKotobaPage = defineLink({
+  apiName: "containsKotobaPage",
+  one: {
+    object: objKotobaRepository,
+    metadata: {
+      apiName: "pages",
+      displayName: "pages",
+      pluralDisplayName: "pages",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKotobaPage,
+    metadata: {
+      apiName: "repository",
+      displayName: "repository",
+      pluralDisplayName: "repository",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkBelongsToWave = defineLink({
+  apiName: "belongsToWave",
   one: {
     object: objKotobaPage,
     metadata: {
-      apiName: "sourcePages",
-      displayName: "sourcePages",
-      pluralDisplayName: "sourcePages",
+      apiName: "waves",
+      displayName: "waves",
+      pluralDisplayName: "waves",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKotobaWave,
+    metadata: {
+      apiName: "pages",
+      displayName: "pages",
+      pluralDisplayName: "pages",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkGeneratedFromTemplate = defineLink({
+  apiName: "generatedFromTemplate",
+  one: {
+    object: objKotobaPage,
+    metadata: {
+      apiName: "templates",
+      displayName: "templates",
+      pluralDisplayName: "templates",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKotobaTemplate,
+    metadata: {
+      apiName: "pages",
+      displayName: "pages",
+      pluralDisplayName: "pages",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkProducesIpfsArtifact = defineLink({
+  apiName: "producesIpfsArtifact",
+  one: {
+    object: objKotobaPublication,
+    metadata: {
+      apiName: "artifacts",
+      displayName: "artifacts",
+      pluralDisplayName: "artifacts",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objIpfsArtifact,
     metadata: {
-      apiName: "referencedArtifacts",
-      displayName: "referencedArtifacts",
-      pluralDisplayName: "referencedArtifacts",
+      apiName: "publications",
+      displayName: "publications",
+      pluralDisplayName: "publications",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWaveIncludesPage = defineLink({
-  apiName: "waveIncludesPage",
+export const linkRecordsPublication = defineLink({
+  apiName: "recordsPublication",
   one: {
-    object: objKotobaWave,
+    object: objKotobaPage,
     metadata: {
-      apiName: "includedPages",
-      displayName: "includedPages",
-      pluralDisplayName: "includedPages",
+      apiName: "publications",
+      displayName: "publications",
+      pluralDisplayName: "publications",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objKotobaPage,
-    metadata: {
-      apiName: "parentWave",
-      displayName: "parentWave",
-      pluralDisplayName: "parentWave",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkTemplateGeneratesPage = defineLink({
-  apiName: "templateGeneratesPage",
-  one: {
-    object: objKotobaTemplate,
-    metadata: {
-      apiName: "generatedPages",
-      displayName: "generatedPages",
-      pluralDisplayName: "generatedPages",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objKotobaPage,
-    metadata: {
-      apiName: "sourceTemplate",
-      displayName: "sourceTemplate",
-      pluralDisplayName: "sourceTemplate",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkPublicationTargetsPage = defineLink({
-  apiName: "publicationTargetsPage",
-  one: {
     object: objKotobaPublication,
     metadata: {
-      apiName: "targetPages",
-      displayName: "targetPages",
-      pluralDisplayName: "targetPages",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objKotobaPage,
-    metadata: {
-      apiName: "sourcePublication",
-      displayName: "sourcePublication",
-      pluralDisplayName: "sourcePublication",
+      apiName: "page",
+      displayName: "page",
+      pluralDisplayName: "page",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRepositoryHostsWave = defineLink({
-  apiName: "repositoryHostsWave",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kotobaPagesPocToRepositoryAnchor",
   one: {
-    object: objKotobaRepository,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "hostedWaves",
-      displayName: "hostedWaves",
-      pluralDisplayName: "hostedWaves",
+      apiName: "kotobaPagesPocGovernedRecords",
+      displayName: "kotobaPagesPocGovernedRecords",
+      pluralDisplayName: "kotobaPagesPocGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objKotobaWave,
+    object: objKotobaPage,
     metadata: {
-      apiName: "parentRepository",
-      displayName: "parentRepository",
-      pluralDisplayName: "parentRepository",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kotobaPagesPocToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kotobaPagesPocDomainItems",
+      displayName: "kotobaPagesPocDomainItems",
+      pluralDisplayName: "kotobaPagesPocDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKotobaPage,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionPublishKotobaPage = defineCreateObjectAction({
   objectType: objKotobaPage,
   apiName: "publish-kotoba-page",
   displayName: "Publish Kotoba Page",
-  description: "Marks a Kotoba page as published and triggers IPFS artifact pinning.",
+  description: "Initiates publication of a Kotoba page to IPFS, creating a KotobaPublication record and pinning the resulting artifact.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -354,17 +464,36 @@ export const actionPublishKotobaPage = defineCreateObjectAction({
   },
 });
 
+export const actionRetryKotobaPublication = defineCreateObjectAction({
+  objectType: objKotobaPublication,
+  apiName: "retry-kotoba-publication",
+  displayName: "Retry Kotoba Publication",
+  description: "Retries a failed Kotoba publication attempt, incrementing the attempt number and resetting status to RETRYING.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    publicationStatus: reqStr(),
+    attemptNumber: reqInt(),
+    startedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionPinIpfsArtifact = defineCreateObjectAction({
   objectType: objIpfsArtifact,
   apiName: "pin-ipfs-artifact",
   displayName: "Pin IPFS Artifact",
-  description: "Pins an IPFS artifact to ensure persistent storage on the network.",
+  description: "Pins an IPFS artifact to the configured pinning service and records the pin timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     cid: reqStr(),
     sizeBytes: reqInt(),
-    mimeType: reqStr(),
+    pinnedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -377,13 +506,13 @@ export const actionOpenKotobaWave = defineCreateObjectAction({
   objectType: objKotobaWave,
   apiName: "open-kotoba-wave",
   displayName: "Open Kotoba Wave",
-  description: "Opens a new wave for accepting Kotoba page contributions.",
+  description: "Opens a new Kotoba wave for publication, setting status to OPEN and recording the openedAt timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     waveNumber: reqInt(),
-    category: reqStr(),
-    isActive: reqBool(),
+    waveStatus: reqStr(),
+    openedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -396,32 +525,13 @@ export const actionDeprecateKotobaTemplate = defineCreateObjectAction({
   objectType: objKotobaTemplate,
   apiName: "deprecate-kotoba-template",
   displayName: "Deprecate Kotoba Template",
-  description: "Marks a Kotoba template as deprecated and prevents new page generation.",
+  description: "Marks a Kotoba template as deprecated, preventing further page generation from it.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     templateName: reqStr(),
-    language: reqStr(),
-    version: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRetryKotobaPublication = defineCreateObjectAction({
-  objectType: objKotobaPublication,
-  apiName: "retry-kotoba-publication",
-  displayName: "Retry Kotoba Publication",
-  description: "Retries a failed Kotoba publication event.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    publicationId: reqStr(),
-    status: reqStr(),
-    startedAt: reqTs(),
+    formSchemaVersion: reqStr(),
+    isDeprecated: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

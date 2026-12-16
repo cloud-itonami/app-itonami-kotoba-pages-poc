@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deprecateKotobaTemplate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    deprecatedAt: {
+      displayName: 'DeprecatedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -35,6 +47,12 @@ export namespace deprecateKotobaTemplate {
       nullable: false;
       type: 'string';
     };
+    formSchemaVersion: {
+      displayName: 'FormSchemaVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -44,13 +62,19 @@ export namespace deprecateKotobaTemplate {
     isDeprecated: {
       displayName: 'IsDeprecated';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    language: {
-      displayName: 'Language';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     templateName: {
@@ -71,19 +95,17 @@ export namespace deprecateKotobaTemplate {
       nullable: false;
       type: 'string';
     };
-    version: {
-      displayName: 'Version';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Marks a Kotoba template as deprecated and prevents new page generation.
+   * Marks a Kotoba template as deprecated, preventing further page generation from it.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deprecatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -91,25 +113,27 @@ export namespace deprecateKotobaTemplate {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly formSchemaVersion: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeprecated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDeprecated: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly language: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly templateName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly version: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a Kotoba template as deprecated and prevents new page generation.
+     * Marks a Kotoba template as deprecated, preventing further page generation from it.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deprecateKotobaTemplate.Params,
@@ -124,28 +148,31 @@ export namespace deprecateKotobaTemplate {
 }
 
 /**
- * Marks a Kotoba template as deprecated and prevents new page generation.
+ * Marks a Kotoba template as deprecated, preventing further page generation from it.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [deprecatedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} formSchemaVersion
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDeprecated]
- * @param {ActionParam.PrimitiveType<"string">} language
+ * @param {ActionParam.PrimitiveType<"boolean">} isDeprecated
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} templateName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} version
  */
 export interface deprecateKotobaTemplate extends ActionDefinition<deprecateKotobaTemplate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deprecateKotobaTemplate';
-    description: 'Marks a Kotoba template as deprecated and prevents new page generation.';
+    description: 'Marks a Kotoba template as deprecated, preventing further page generation from it.';
     displayName: 'Deprecate Kotoba Template';
     modifiedEntities: {
       KotobaTemplate: {
