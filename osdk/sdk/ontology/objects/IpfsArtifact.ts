@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KotobaPage } from './KotobaPage.js';
+import type { KotobaPublication } from './KotobaPublication.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,33 @@ import type {
 
 export namespace IpfsArtifact {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'cid'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'mimeType'
+    | 'isPinned'
+    | 'ontologyVerificationState'
     | 'pinnedAt'
+    | 'pinServiceUrl'
+    | 'repositoryAnchorId'
     | 'sizeBytes'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly referencedArtifacts: $SingleLinkAccessor<KotobaPage>;
+    readonly publications: $SingleLinkAccessor<KotobaPublication>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +83,33 @@ export namespace IpfsArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'MimeType'
+     *   display name: 'IsPinned'
      */
-    readonly mimeType: $PropType['string'] | undefined;
+    readonly isPinned: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PinnedAt'
      */
     readonly pinnedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PinServiceUrl'
+     */
+    readonly pinServiceUrl: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface IpfsArtifact extends $ObjectTypeDefinition {
     strictProps: IpfsArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IpfsArtifact';
-    description: 'An immutable content-addressed artifact stored on IPFS, referenced by Kotoba pages.';
+    description: 'An immutable content-addressed artifact pinned to the IPFS network.';
     displayName: 'IPFS Artifact';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface IpfsArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencedArtifacts: $ObjectMetadata.Link<KotobaPage, false>;
+      publications: $ObjectMetadata.Link<KotobaPublication, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +224,33 @@ export interface IpfsArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MimeType'
+       *   display name: 'IsPinned'
        */
-      mimeType: $PropertyDef<'string', 'nullable', 'single'>;
+      isPinned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PinnedAt'
        */
       pinnedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PinServiceUrl'
+       */
+      pinServiceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

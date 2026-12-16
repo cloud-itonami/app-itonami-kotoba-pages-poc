@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishKotobaPage {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     contentHash: {
       displayName: 'ContentHash';
       multiplicity: false;
@@ -53,17 +59,35 @@ export namespace publishKotobaPage {
       nullable: true;
       type: 'boolean';
     };
-    lastModifiedAt: {
-      displayName: 'LastModifiedAt';
+    lastPublishedAt: {
+      displayName: 'LastPublishedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     pageSlug: {
       displayName: 'PageSlug';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    retryCount: {
+      displayName: 'RetryCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     title: {
       displayName: 'Title';
@@ -86,9 +110,11 @@ export namespace publishKotobaPage {
   };
 
   /**
-   * Marks a Kotoba page as published and triggers IPFS artifact pinning.
+   * Initiates publication of a Kotoba page to IPFS, creating a KotobaPublication record and pinning the resulting artifact.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly contentHash: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -103,9 +129,15 @@ export namespace publishKotobaPage {
 
     readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastPublishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly pageSlug: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly retryCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +149,7 @@ export namespace publishKotobaPage {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a Kotoba page as published and triggers IPFS artifact pinning.
+     * Initiates publication of a Kotoba page to IPFS, creating a KotobaPublication record and pinning the resulting artifact.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishKotobaPage.Params,
@@ -132,12 +164,13 @@ export namespace publishKotobaPage {
 }
 
 /**
- * Marks a Kotoba page as published and triggers IPFS artifact pinning.
+ * Initiates publication of a Kotoba page to IPFS, creating a KotobaPublication record and pinning the resulting artifact.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} contentHash
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -145,8 +178,11 @@ export namespace publishKotobaPage {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastPublishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} pageSlug
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [retryCount]
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace publishKotobaPage {
 export interface publishKotobaPage extends ActionDefinition<publishKotobaPage.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishKotobaPage';
-    description: 'Marks a Kotoba page as published and triggers IPFS artifact pinning.';
+    description: 'Initiates publication of a Kotoba page to IPFS, creating a KotobaPublication record and pinning the resulting artifact.';
     displayName: 'Publish Kotoba Page';
     modifiedEntities: {
       KotobaPage: {

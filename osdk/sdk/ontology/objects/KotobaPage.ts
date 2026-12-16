@@ -1,10 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IpfsArtifact } from './IpfsArtifact.js';
+import type { KotobaRepository } from './KotobaRepository.js';
 import type { KotobaWave } from './KotobaWave.js';
 import type { KotobaTemplate } from './KotobaTemplate.js';
 import type { KotobaPublication } from './KotobaPublication.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,6 +22,7 @@ import type {
 
 export namespace KotobaPage {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'contentHash'
     | 'createdAt'
     | 'egressPermitted'
@@ -27,20 +30,31 @@ export namespace KotobaPage {
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublished'
-    | 'lastModifiedAt'
+    | 'lastPublishedAt'
+    | 'ontologyVerificationState'
     | 'pageSlug'
+    | 'repositoryAnchorId'
+    | 'retryCount'
     | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentWave: $SingleLinkAccessor<KotobaWave>;
-    readonly sourcePages: IpfsArtifact.ObjectSet;
-    readonly sourcePublication: $SingleLinkAccessor<KotobaPublication>;
-    readonly sourceTemplate: $SingleLinkAccessor<KotobaTemplate>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly publications: KotobaPublication.ObjectSet;
+    readonly repository: $SingleLinkAccessor<KotobaRepository>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly templates: KotobaTemplate.ObjectSet;
+    readonly waves: KotobaWave.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +100,33 @@ export namespace KotobaPage {
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'LastPublishedAt'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly lastPublishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PageSlug'
      */
     readonly pageSlug: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RetryCount'
+     */
+    readonly retryCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +175,7 @@ export interface KotobaPage extends $ObjectTypeDefinition {
     strictProps: KotobaPage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaPage';
-    description: 'A Kotoba S-form page artifact within the Itonami product ecosystem, representing a published or draft HTML page.';
+    description: 'A published Kotoba S-form HTML page artifact tracked through the publication lifecycle.';
     displayName: 'Kotoba Page';
     icon: {
       type: 'blueprint';
@@ -152,21 +184,29 @@ export interface KotobaPage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentWave: $ObjectMetadata.Link<KotobaWave, false>;
-      sourcePages: $ObjectMetadata.Link<IpfsArtifact, true>;
-      sourcePublication: $ObjectMetadata.Link<KotobaPublication, false>;
-      sourceTemplate: $ObjectMetadata.Link<KotobaTemplate, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      publications: $ObjectMetadata.Link<KotobaPublication, true>;
+      repository: $ObjectMetadata.Link<KotobaRepository, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      templates: $ObjectMetadata.Link<KotobaTemplate, true>;
+      waves: $ObjectMetadata.Link<KotobaWave, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +252,33 @@ export interface KotobaPage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'LastPublishedAt'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastPublishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PageSlug'
        */
       pageSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RetryCount'
+       */
+      retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
